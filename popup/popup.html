@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CU Login Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-container">
+        <i class="fas fa-graduation-cap logo-icon"></i>
+      </div>
+      <div class="title-container">
+        <h1>CU Login Assistant</h1>
+        <p>Secure Credential Manager</p>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <!-- Login Form State -->
+      <div id="login-form" class="view-state">
+        <div class="input-group">
+          <label for="userId">User ID</label>
+          <div class="input-wrapper">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="userId" placeholder="Enter your User ID" autocomplete="username">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+            <button id="togglePassword" type="button" class="icon-btn" aria-label="Toggle password visibility">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button id="saveButton" type="button" class="btn btn-primary">
+          <span class="btn-text">Save Credentials</span>
+          <div class="spinner"></div>
+        </button>
+      </div>
+
+      <!-- Saved State -->
+      <div id="saved-credentials" class="view-state" style="display: none;">
+        <div class="success-card">
+          <div class="success-icon">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3>Credentials Saved</h3>
+          <p>Your login information is securely stored.</p>
+        </div>
+
+        <div class="settings-card">
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Auto Login</span>
+              <span class="setting-desc">Automatically log in when visiting CU</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="autoLoginToggleSaved">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <button id="editButton" type="button" class="btn btn-outline">
+          <i class="fas fa-pen"></i> Update Credentials
+        </button>
+      </div>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <footer class="app-footer">
+      <p>Developed with <span class="heart">❤️</span> by <a href="https://github.com/sohitKumar7"
+          target="_blank">Sohit</a></p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
